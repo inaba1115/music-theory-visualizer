@@ -75,7 +75,7 @@ def plot_n_circles(
         ax.fill_between(
             circle,
             np.ones(len(circle)),
-            alpha=0.55,
+            alpha=0.4,
             color=COOL_COLORS[i % len(COOL_COLORS)],
         )
 
