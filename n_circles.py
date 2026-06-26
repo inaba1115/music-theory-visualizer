@@ -8,7 +8,7 @@ from hyperscore.theory import ordered_from_scale
 from matplotlib.axes import Axes
 
 CHROMATIC_NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-COOL_COLORS = ["#1e3a8a", "#3b82f6", "#60a5fa", "#93c5fd", "#cbd5e1"]
+COLORS = ["#1e3a8a", "#3b82f6", "#60a5fa", "#93c5fd", "#cbd5e1"]
 DEFAULT_SCALE = st.query_params.get("default_scale")
 
 # --------------------------------
@@ -75,8 +75,8 @@ def plot_n_circles(
         ax.fill_between(
             circle,
             np.ones(len(circle)),
-            alpha=0.4,
-            color=COOL_COLORS[i % len(COOL_COLORS)],
+            alpha=0.5,
+            color=COLORS[i % len(COLORS)],
         )
 
 
