@@ -73,8 +73,8 @@ def plot_n_circles(
 # Streamlit UI
 # --------------------------------
 
-st.set_page_config()
-col1, col2 = st.columns([1, 2])
+st.set_page_config(layout="wide")
+col1, col2 = st.columns([1, 1])
 
 with col1:
     st.title("n-circles")
@@ -96,9 +96,12 @@ with col1:
                 "Transpose:", min_value=0, max_value=11, step=1, key=f"transpose{i}"
             )
 
-            ordered = ordered_from_scale(SCALES[scale_name]).transpose(transpose)
-            st.write(ordered.name)
-            scales.append(ordered.pcs)
+            is_hidden = st.toggle("Hide", key=f"hide{i}")
+
+            if not is_hidden:
+                ordered = ordered_from_scale(SCALES[scale_name]).transpose(transpose)
+                st.write(ordered.name)
+                scales.append(ordered.pcs)
 
 
 with col2:
